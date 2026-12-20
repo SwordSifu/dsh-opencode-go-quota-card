@@ -163,7 +163,8 @@ node -e "const fs=require('fs'); import('yaml').then(y => { const doc = y.parse(
 | --- | --- | --- |
 | `import()` 报 `ERR_MODULE_NOT_FOUND` | 包未复制到 `profiles/web/node_modules/` 或文件名不对 | 重做 Step 1,确认 4 个文件都在目标目录 |
 | 重启后卡片不出现 | ① 注册行缺失/拼写错误 ② 未真正重启 ③ client bundle 未加载 | 检查 cordis.patch.yml;完全退出再启动;在会话中用 `cordis_inspect_query` 查 `conversation.composer.dock` 是否有 `og-quota` 条目 |
-| 卡片显示"未配置 OPENCODE_GO_API_KEY" | 凭据缺失 | 在 `~/.dsh/.credentials.yaml` 配置,或通过 GUI 的设置 → 模型页写入 |
+| `cordis.patch.yml` 解析失败 | 追加时破坏了 YAML 结构 | 用 YAML 校验器检查;确保新增块是顶层数组项 |
+| 卡片显示"未配置 OPENCODE_GO_API_KEY" | 凭据缺失 | 在 `~/.dsh/.credentials.yaml` 配置 `OPENCODE_GO_API_KEY`,或通过 GUI 的设置 → 模型页写入 |
 | 卡片显示"密钥无效" | 密钥过期/错误 | 更换密钥 |
 | 卸载后仍有残留 | 包文件或注册行未删净 | 见[卸载](#卸载) |
 
